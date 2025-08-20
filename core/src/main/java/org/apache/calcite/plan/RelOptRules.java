@@ -62,7 +62,7 @@ public class RelOptRules {
           CoreRules.FILTER_CALC_MERGE,
           CoreRules.PROJECT_CALC_MERGE);
 
-  static final List<RelOptRule> BASE_RULES =
+  public static final List<RelOptRule> BASE_RULES =
       ImmutableList.of(CoreRules.AGGREGATE_STAR_TABLE,
           CoreRules.AGGREGATE_PROJECT_STAR_TABLE,
           CalciteSystemProperty.COMMUTE.value()
@@ -93,7 +93,7 @@ public class RelOptRules {
           CoreRules.FILTER_SAMPLE_TRANSPOSE,
           CoreRules.FILTER_WINDOW_TRANSPOSE);
 
-  static final List<RelOptRule> ABSTRACT_RULES =
+  public static final List<RelOptRule> ABSTRACT_RULES =
       ImmutableList.of(CoreRules.AGGREGATE_ANY_PULL_UP_CONSTANTS,
           CoreRules.UNION_PULL_UP_CONSTANTS,
           PruneEmptyRules.UNION_INSTANCE,
@@ -121,7 +121,7 @@ public class RelOptRules {
           CoreRules.INTERSECT_TO_DISTINCT,
           CoreRules.MINUS_TO_DISTINCT);
 
-  static final List<RelOptRule> ABSTRACT_RELATIONAL_RULES =
+  public static final List<RelOptRule> ABSTRACT_RELATIONAL_RULES =
       ImmutableList.of(CoreRules.FILTER_INTO_JOIN,
           CoreRules.JOIN_CONDITION_PUSH,
           AbstractConverter.ExpandConversionRule.INSTANCE,
@@ -140,7 +140,7 @@ public class RelOptRules {
           CoreRules.CALC_REMOVE,
           CoreRules.SORT_REMOVE);
 
-  static final List<RelOptRule> CONSTANT_REDUCTION_RULES =
+  public static final List<RelOptRule> CONSTANT_REDUCTION_RULES =
       ImmutableList.of(CoreRules.PROJECT_REDUCE_EXPRESSIONS,
           CoreRules.FILTER_REDUCE_EXPRESSIONS,
           CoreRules.CALC_REDUCE_EXPRESSIONS,

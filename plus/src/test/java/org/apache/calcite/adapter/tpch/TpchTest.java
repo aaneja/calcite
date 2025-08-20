@@ -63,7 +63,7 @@ class TpchTest {
       + "   ]\n"
       + "}";
 
-  private static final String[] QUERY_ARRAY = {
+  public static final String[] QUERY_ARRAY = {
       "select\n"
           + "  l_returnflag,\n"
           + "  l_linestatus,\n"

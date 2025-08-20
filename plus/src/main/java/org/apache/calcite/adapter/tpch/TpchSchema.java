@@ -24,10 +24,13 @@ import org.apache.calcite.linq4j.Queryable;
 import org.apache.calcite.rel.type.RelDataType;
 import org.apache.calcite.rel.type.RelDataTypeFactory;
 import org.apache.calcite.schema.SchemaPlus;
+import org.apache.calcite.schema.Statistic;
+import org.apache.calcite.schema.Statistics;
 import org.apache.calcite.schema.Table;
 import org.apache.calcite.schema.impl.AbstractSchema;
 import org.apache.calcite.schema.impl.AbstractTableQueryable;
 
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 
 import io.prestosql.tpch.TpchColumn;
@@ -50,6 +53,17 @@ public class TpchSchema extends AbstractSchema {
   private final boolean columnPrefix;
   private final ImmutableMap<String, Table> tableMap;
   private final ImmutableMap<String, String> columnPrefixes;
+
+  static final Map<String, Double> TPCH_ROW_COUNTS = ImmutableMap.<String, Double>builder()
+      .put("LINEITEM", 6_000_000.0)
+      .put("ORDERS", 1_500_000.0)
+      .put("CUSTOMER", 150_000.0)
+      .put("PART", 200_000.0)
+      .put("SUPPLIER", 10_000.0)
+      .put("PARTSUPP", 800_000.0)
+      .put("NATION", 25.0)
+      .put("REGION", 5.0)
+      .build();
 
   public TpchSchema(double scaleFactor, int part, int partCount,
       boolean columnPrefix) {
@@ -91,6 +105,11 @@ public class TpchSchema extends AbstractSchema {
     TpchQueryableTable(TpchTable<E> tpchTable) {
       super(Object[].class);
       this.tpchTable = tpchTable;
+    }
+
+    @Override public Statistic getStatistic() {
+      Double rowCount = TPCH_ROW_COUNTS.get(tpchTable.getTableName().toUpperCase(Locale.ROOT));
+      return Statistics.of(rowCount, ImmutableList.of());
     }
 
     @Override public <T> Queryable<T> asQueryable(final QueryProvider queryProvider,
